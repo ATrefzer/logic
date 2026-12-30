@@ -142,7 +142,7 @@ const GRENZ_MC = [
     };
   },
   () => {
-    const a = rnd(1, 4), b = a + rnd(3, 6);
+    const a = rnd(2, 5), b = a + rnd(3, 6);
     return {
       top: '<pre class="code">' + cm('// Elemente von Index ' + a + ' bis einschließlich ' + b) + '\n' + kw('var') + ' part = list.GetRange(' + a + ', ' + cm('???') + ');</pre>',
       q: 'Was gehört an die Stelle von <code>???</code>?',
@@ -216,6 +216,7 @@ const GRENZ = {
   tag: 'Station 5 · Bonus',
   blurb: 'Arrays, Indizes und Zaunpfähle. Einer zu viel, einer zu wenig oder genau richtig?',
   sample: 'for (int i = 0; i <= arr.Length; i++)',
+  size: 10,
   roundInfo: () => 'Pro Runde 10 von ' + (LOOPS.length + RANGES.length + GRENZ_MC.length) + ' Aufgaben, die Zahlen sind jedes Mal neu',
   build() {
     const loops = draw('grenzLoop', LOOPS, 4).map(makeLoop);

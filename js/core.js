@@ -2,6 +2,11 @@
 
 /* Shared building blocks. Stations add themselves to MODES; the home page shows them in script order. */
 const MODES = {};
+/* Name and text of a tip. An unknown tag must not break the feedback, so it only warns. */
+function tag(t) {
+  if (!TAGS[t]) { console.warn('Unknown tip tag: ' + t); }
+  return TAGS[t] || [t, ''];
+}
 
 /* ---------- helpers ---------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -161,7 +166,7 @@ function draw(key, pool, k) {
 
 function tipHtml(tags) {
   const uniq = [...new Set(tags)];
-  return '<div class="tip">' + uniq.map(t => '<div><b>' + esc(TAGS[t][0]) + ':</b> ' + esc(TAGS[t][1]) + '</div>').join('') + '</div>';
+  return '<div class="tip">' + uniq.map(t => '<div><b>' + esc(tag(t)[0]) + ':</b> ' + esc(tag(t)[1]) + '</div>').join('') + '</div>';
 }
 
 /* ---------- code colouring ---------- */

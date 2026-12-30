@@ -29,5 +29,17 @@ const TAGS = {
   ZAUN: ['Zaunpfahl', 'Zählst du Punkte oder Abstände? n Abstände haben n + 1 Pfosten. Von a bis b einschließlich sind es b − a + 1 Elemente.'],
   PARAM: ['Länge oder Ende?', 'Bei Substring(start, length), GetRange(index, count) und Enumerable.Range(start, count) ist der zweite Parameter eine Anzahl, kein Endindex.'],
   PAGE: ['Aufrunden', 'Seitenzahl = (total + pageSize − 1) / pageSize. total / pageSize + 1 stimmt nur, wenn die Division einen Rest hat.'],
-  REMOVE: ['Index-Verschiebung', 'Entfernst du Element i, rutschen alle folgenden eine Position nach vorn. Das nächste Element landet auf i und wird übersprungen. Rückwärts iterieren oder RemoveAll verwenden.']
+  REMOVE: ['Index-Verschiebung', 'Entfernst du Element i, rutschen alle folgenden eine Position nach vorn. Das nächste Element landet auf i und wird übersprungen. Rückwärts iterieren oder RemoveAll verwenden.'],
+  EINPASSEN: ['Einpassen oder füllen', 'Rechne je Richtung Fläche / Inhalt. Min der beiden Faktoren zeigt alles und lässt Rand, Max füllt die Fläche und schneidet ab. Ein gemeinsamer Faktor hält das Seitenverhältnis.'],
+  RAND: ['Zentrieren', 'Rand = (Fläche − skalierter Inhalt) / 2. Erst skalieren, dann den Rand ausrechnen, sonst sitzt der Inhalt schief.'],
+  WELT: ['Welt und Bildschirm', 'Hin: (welt − links) * zoom. Zurück geht es rückwärts: erst durch zoom teilen, dann links addieren.'],
+  YACHSE: ['Y-Achse', 'Auf dem Bildschirm wächst y nach unten, in der Mathematik nach oben. Umrechnen: screenY = höhe − y * zoom.'],
+  STRECKE: ['Punkt oder Strecke?', 'Punkte brauchen Verschiebung und Maßstab. Breiten und Mauswege sind Strecken, bei ihnen zählt nur der Maßstab.'],
+  NORM: ['Wertebereich abbilden', 'Erst min abziehen, dann durch (max − min) teilen, dann mit der Breite malnehmen. Durch max zu teilen stimmt nur, wenn min 0 ist.'],
+  ZOOM: ['Zoom um einen Punkt', 'Skalieren geht immer vom Ursprung aus. Soll ein anderer Punkt stehen bleiben, muss die Verschiebung mit angepasst werden.'],
+  ZELLE: ['Abschneiden oder abrunden', 'int-Division und (int) schneiden Richtung 0 ab. Math.Floor rundet immer nach unten. Bei negativen Koordinaten ist das nicht dasselbe.'],
+  RASTER: ['Einrasten', 'Durch die Rasterweite teilen, runden, wieder malnehmen. Math.Round trifft die nächste Linie, Math.Floor immer die davor.'],
+  INTDIV: ['Ganzzahl-Division', 'int / int ergibt in C# int. Die Nachkommastellen sind weg, bevor das Ergebnis im double landet. Mindestens eine Seite vorher zu double machen.'],
+  DPI: ['Bildschirm-Skalierung', 'Physische Pixel = logische Einheiten * Skalierung. Zurück wird geteilt: Bei 150 % durch 1,5, nicht 50 % abziehen.'],
+  FLAECHE: ['Fläche wächst quadratisch', 'Der Maßstab wirkt in beide Richtungen. Faktor 3 heißt dreimal so breit und dreimal so hoch, also neunmal so viele Pixel.']
 };

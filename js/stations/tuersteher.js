@@ -38,6 +38,7 @@ const DOOR = {
   tag: 'Station 1',
   blurb: 'An der Tür hängt jede Nacht eine neue Regel. Lies sie und entscheide, wer reindarf.',
   sample: 'volljährig UND (Ticket ODER Gästeliste)',
+  size: 10,
   roundInfo: () => 'Pro Runde 10 Gäste an 5 von ' + DOOR_RULES.length + ' Regeln',
   build() {
     const names = shuffle(NAMES);

@@ -111,7 +111,7 @@ function endRound() {
     '<div class="bigscore">' + S.score + '<span> / ' + max + ' Punkte</span></div>' +
     '<p style="margin:0">' + right + ' von ' + S.items.length + ' richtig. ' + esc(verdict) + (isBest && S.score > 0 ? ' Neuer Bestwert.' : '') + '</p>' +
     (missTags.length ? '<div><div class="sub">Deine Stolpersteine</div><div class="tip" style="background:var(--panel-2)">' +
-      missTags.map(t => '<div><b>' + esc(TAGS[t][0]) + ' (' + miss[t] + '×):</b> ' + esc(TAGS[t][1]) + '</div>').join('') + '</div></div>' : '') +
+      missTags.map(t => '<div><b>' + esc(tag(t)[0]) + ' (' + miss[t] + '×):</b> ' + esc(tag(t)[1]) + '</div>').join('') + '</div></div>' : '') +
     '<div class="row"><button class="submit" id="againBtn">Neue Runde</button><button class="ghost" id="backBtn">Andere Station</button></div></div>';
   showView('end');
   $('#againBtn').onclick = () => startMode(S.mode);
@@ -121,12 +121,11 @@ function endRound() {
 
 function goHome() {
   const best = loadBest();
-  const max = { door: 100, code: 100, promise: 100, wason: 50, grenz: 100 };
   $('#stations').innerHTML = Object.keys(MODES).map(k => {
     const m = MODES[k];
-    return '<button class="station' + (k === 'grenz' ? ' wide' : '') + '" data-m="' + k + '"><div class="eyebrow">' + m.tag + '</div><h2>' + esc(m.title) + '</h2><p>' + esc(m.blurb) + '</p>' +
+    return '<button class="station" data-m="' + k + '"><div class="eyebrow">' + m.tag + '</div><h2>' + esc(m.title) + '</h2><p>' + esc(m.blurb) + '</p>' +
       '<div class="sample">' + esc(m.sample) + '</div>' +
-      '<div class="meta"><span>' + esc(m.roundInfo()) + '</span><span>Bestwert <b>' + (k in best ? best[k] : '–') + '</b> / ' + max[k] + '</span></div></button>';
+      '<div class="meta"><span>' + esc(m.roundInfo()) + '</span><span>Bestwert <b>' + (k in best ? best[k] : '–') + '</b> / ' + m.size * 10 + '</span></div></button>';
   }).join('');
   $$('.station').forEach(b => { b.onclick = () => startMode(b.dataset.m); });
   showView('home');

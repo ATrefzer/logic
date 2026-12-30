@@ -181,6 +181,7 @@ const CODE = {
   tag: 'Station 2',
   blurb: 'Läuft der Block oder nicht? Und welche Umformung ist wirklich gleichwertig? Alles in C#.',
   sample: 'if (!user.IsBanned && (user.IsAdmin || isOwner))',
+  size: 10,
   roundInfo: () => 'Pro Runde 10 von ' + (SNIPPETS.length + EQUIV.length + CODE_MC.length) + ' Rätseln',
   build() {
     const runs = draw('codeRun', SNIPPETS, 5).sort(byTier).map(s => ({ type: 'run', s, env: sampleEnv(effective(s), Math.random() < 0.5) }));

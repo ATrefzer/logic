@@ -46,6 +46,7 @@ const PROMISE = {
   tag: 'Station 3',
   blurb: 'Wann ist ein Wenn-dann gebrochen? Klingt einfach, ist aber die häufigste Denkfalle der Logik.',
   sample: 'WENN Regen DANN Schirm',
+  size: 10,
   roundInfo: () => 'Pro Runde 10 von ' + PROMISES.length + ' Aussagen',
   build() {
     return draw('promise', PROMISES, 10).sort(byTier).map(p => ({ p, env: sampleEnv(p.ast, Math.random() < 0.5) }));

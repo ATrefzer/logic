@@ -257,12 +257,12 @@ pre.code .op, code .op { color: var(--op); font-weight: 600; background: none; p
 .sheet .ex { color: var(--muted); }
 .sheet .wide { grid-column: 1 / -1; }
 
-/* Choice options, comments, wide station tile */
+/* Choice options, comments, last station tile fills its row */
 .opt-body { min-width: 0; overflow-x: auto; }
 .opt-body code { font-size: 14px; white-space: nowrap; }
 .cm { color: var(--muted); font-style: italic; }
 .str { color: var(--true); }
-.station.wide { grid-column: 1 / -1; }
+.station:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* Array cells (station 5) */
 .cells { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
@@ -274,6 +274,17 @@ pre.code .op, code .op { color: var(--op); font-weight: 600; background: none; p
 .cell.ghost { border-style: dashed; border-color: var(--false); background: var(--false-soft); color: var(--false); }
 .cell .ord { position: absolute; top: -9px; right: -8px; min-width: 18px; padding: 3px 5px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 700 10px/1 var(--mono); }
 .fence { font: 16px/1.2 var(--mono); overflow-x: auto; white-space: nowrap; padding-block: 4px; }
+
+/* Drawings (station 6): sizes are in drawing units, colours follow the theme */
+.fig { display: block; width: 100%; height: auto; max-width: 560px; }
+.fig text { font: 12px var(--mono); fill: var(--muted); }
+.fig text.strong { fill: var(--ink); font-weight: 600; }
+.fig .view { fill: var(--panel); stroke: var(--muted); stroke-width: 2; }
+.fig .item { fill: var(--accent); fill-opacity: .18; stroke: var(--accent); stroke-width: 2; }
+.fig .old { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.fig .axis { stroke: var(--muted); stroke-width: 1.5; }
+.fig .link { stroke: var(--op); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.fig .point { fill: var(--op); }
 
 @media (prefers-reduced-motion: reduce) {
   .card3 .inner, .station { transition: none; }

@@ -31,6 +31,7 @@ const WASON_STATION = {
   tag: 'Station 4',
   blurb: 'Prüfe eine Regel mit so wenigen Handgriffen wie möglich. Ein berühmtes Experiment, an dem die meisten scheitern.',
   sample: '[ E ]  [ K ]  [ 4 ]  [ 7 ]',
+  size: WASON.length,
   roundInfo: () => 'Pro Runde alle ' + WASON.length + ' Regeln',
   build() {
     return draw('wason', WASON, WASON.length).map(set => {
