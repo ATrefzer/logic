@@ -108,10 +108,10 @@ const SCALE_MC = [
   { tier: 1, make: () => {
     const f = pick([1.25, 1.5]), l = 100 * rnd(2, 6), p = l * f;
     return {
-      q: esc('Windows steht auf ' + f * 100 + ' % Skalierung. In einem Screenshot beginnt ein Button bei x = ' + num(p) + ' physischen Pixeln. Welches x hat er in logischen Einheiten?'),
+      q: esc('Windows steht auf ' + f * 100 + ' % Skalierung: Was im Programm 100 breit ist, belegt auf dem Monitor ' + f * 100 + ' Pixel. In einem Screenshot beginnt ein Button bei Pixel ' + num(p) + '. Welches x hat er im Programm?'),
       opts: numOpts(l, [p - p * (f - 1), p * f]), tags: ['DPI'],
-      explain: () => calcSteps(['logisch → physisch: ' + l + ' * ' + num(f) + ' = ' + num(p), 'physisch → logisch: ' + num(p) + ' / ' + num(f) + ' = ' + l]) +
-        '<p>' + num(f * 100 - 100) + ' % abzuziehen hebt ' + num(f * 100 - 100) + ' % Aufschlag nicht auf, weil sich die Prozente dann auf den größeren Wert beziehen.</p>'
+      explain: () => calcSteps(['Programm → Monitor: ' + l + ' * ' + num(f) + ' = ' + num(p), 'Monitor → Programm: ' + num(p) + ' / ' + num(f) + ' = ' + l]) +
+        '<p>' + num(f * 100 - 100) + ' % abzuziehen hebt ' + num(f * 100 - 100) + ' % Aufschlag nicht auf, weil sich die Prozente dann auf den größeren Wert beziehen. Die Maße im Programm heißen logische Einheiten, die Bildpunkte auf dem Monitor physische Pixel.</p>'
     };
   } },
   { tier: 2, make: () => {

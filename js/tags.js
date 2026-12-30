@@ -40,6 +40,6 @@ const TAGS = {
   ZELLE: ['Abschneiden oder abrunden', 'int-Division und (int) schneiden Richtung 0 ab. Math.Floor rundet immer nach unten. Bei negativen Koordinaten ist das nicht dasselbe.'],
   RASTER: ['Einrasten', 'Durch die Rasterweite teilen, runden, wieder malnehmen. Math.Round trifft die nächste Linie, Math.Floor immer die davor.'],
   INTDIV: ['Ganzzahl-Division', 'int / int ergibt in C# int. Die Nachkommastellen sind weg, bevor das Ergebnis im double landet. Mindestens eine Seite vorher zu double machen.'],
-  DPI: ['Bildschirm-Skalierung', 'Physische Pixel = logische Einheiten * Skalierung. Zurück wird geteilt: Bei 150 % durch 1,5, nicht 50 % abziehen.'],
+  DPI: ['Bildschirm-Skalierung', 'Pixel auf dem Monitor (physisch) = Maß im Programm (logisch) * Skalierung. Zurück wird geteilt: Bei 150 % durch 1,5, nicht 50 % abziehen.'],
   FLAECHE: ['Fläche wächst quadratisch', 'Der Maßstab wirkt in beide Richtungen. Faktor 3 heißt dreimal so breit und dreimal so hoch, also neunmal so viele Pixel.']
 };
